@@ -15,7 +15,7 @@ or runtime here: it is a library of shared contracts.
 | Fact | Value | Source |
 |---|---|---|
 | Package | `axvora-core` | `crates/axvora-core/Cargo.toml` |
-| Workspace version | `0.0.2`, pre-1.0 | `Cargo.toml` |
+| Workspace version | `0.2.1`, pre-1.0 | `Cargo.toml` |
 | Edition | 2024 | `Cargo.toml` |
 | MSRV | 1.94 | `Cargo.toml` |
 | License | Apache-2.0 | `Cargo.toml` |
