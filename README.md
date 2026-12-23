@@ -24,15 +24,7 @@ The foundation repository contains infrastructure-independent contracts shared b
 axvora-core = "0.2.1"
 ```
 
-Requires Rust 1.94 or newer. Pre-1.0: APIs may change between minor releases
-(edition 2024). The authoritative ecosystem line is `0.2.1`; pin it
-explicitly — a bare `cargo add` resolves the historical `0.2.0` artifact, a
-premature release kept only for transparency. Until `0.2.1` is published
-(publication requires separate authorization), pin the Git revision. This
-checkout's history carries the local `v0.0.1` tag; see
-[CHANGELOG.md](CHANGELOG.md) and the
-[version policy](https://github.com/axvora-rs/axvora/blob/master/docs/version-policy.md)
-(branch `master`, unreleased).
+Requires Rust 1.94 or newer. Pre-1.0: APIs may change between minor releases.
 
 This crate does not require the AXVORA host, HTTP server, database, or runtime. Capability crates may depend on its stable public contracts; foundation must not depend on capability repositories or concrete infrastructure.
 
@@ -45,8 +37,6 @@ cargo test --workspace
 cargo doc --workspace --no-deps
 cargo package -p axvora-core --allow-dirty
 ```
-
-Source provenance for the initial extraction is recorded in the ecosystem migration manifest. Public releases require separate release authorization.
 
 ## Support & community
 
