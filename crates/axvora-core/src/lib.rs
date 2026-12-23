@@ -5,6 +5,9 @@ use std::{any::Any, collections::BTreeMap, fmt, sync::Arc};
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
 
+mod dlp;
+pub use dlp::{DataClass, DlpAction, DlpDecision, DlpError, DlpInspection, DlpPolicy, Finding};
+
 /// A stable identifier for an application service.
 #[derive(Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]
 pub struct ServiceId(String);
