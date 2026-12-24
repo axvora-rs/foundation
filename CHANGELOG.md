@@ -7,18 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Release target
+## [0.2.2] - 2026-12-24
 
-- `0.2.1` - Stabilization & Hardening (supersedes the unpublished `0.0.2`).
-
-### Added
-
-- DLP hooks and core security contracts (`7e09e90`)
+Foundation Consolidation & Developer Adoption. Packages remain `axvora-core`.
 
 ### Changed
 
-- Coordinated workspace version bump to `0.0.2` (superseded by the `0.2.1` stabilization release) (`0e793a6`)
-- Version policy: `0.0.1 -> 0.0.2 -> 0.2.1` is authoritative; the crates.io `0.1.0`/`0.2.0` artifacts are premature and preserved, never yanked.
+- Coordinated workspace version bump to `0.2.2`.
 
 ## [0.0.1] - 2026-12-19
 
@@ -39,5 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 These artifacts predate the corrected version policy. No `v0.1.0` or `v0.2.0` tag exists in this repository, and they are preserved for transparency - never yanked or deleted without explicit maintainer authorization. Their archive `.cargo_vcs_info.json` commits do not exist in this history (see `release/historical-archives.json`).
 
-[Unreleased]: https://github.com/axvora-rs/foundation/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/axvora-rs/foundation/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/axvora-rs/foundation/releases/tag/v0.2.2
 [0.0.1]: https://github.com/axvora-rs/foundation/releases/tag/v0.0.1
