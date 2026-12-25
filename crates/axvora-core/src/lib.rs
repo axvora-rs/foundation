@@ -91,10 +91,102 @@ impl ServiceDependency {
 }
 
 /// A declared HTTP method and path, used to validate conflicts before startup.
+///
+/// Optional metadata fields allow a service or manifest to describe the
+/// operation contract without coupling `axvora-core` to an HTTP framework or an
+/// OpenAPI library. Fields default for backward-compatible deserialization of
+/// existing manifests.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct RouteContract {
     pub method: String,
     pub path: String,
+    /// Stable operation identifier when one is declared.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operation_id: Option<String>,
+    /// Short human summary.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub summary: Option<String>,
+    /// Longer description.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    /// Optional tag (for example service/resource name).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tag: Option<String>,
+    /// Declared contract name (for example `named-resource-v1`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub contract: Option<String>,
+    /// Declared parameters.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub params: Vec<RouteParamContract>,
+    /// Declared request body.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub request_body: Option<RouteBodyContract>,
+    /// Declared responses.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub responses: Vec<RouteResponseContract>,
+}
+
+/// A declared operation parameter.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct RouteParamContract {
+    pub name: String,
+    /// Parameter location: `path`, `query`, or `header`.
+    #[serde(rename = "in")]
+    pub location: String,
+    #[serde(default)]
+    pub required: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    /// JSON Schema object for the parameter value.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub schema: Option<serde_json::Value>,
+}
+
+/// A declared request body.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct RouteBodyContract {
+    #[serde(default)]
+    pub required: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    /// MIME type, defaults to `application/json` when omitted by generators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    /// JSON Schema object for the body payload.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub schema: Option<serde_json::Value>,
+}
+
+/// A declared response.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct RouteResponseContract {
+    /// HTTP status code as string, e.g. `200` or `default`.
+    pub status: String,
+    pub description: String,
+    /// MIME type for the response content when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    /// JSON Schema object for the response payload.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub schema: Option<serde_json::Value>,
+}
+
+impl RouteContract {
+    /// Creates a route contract with method and path only.
+    pub fn new(method: impl Into<String>, path: impl Into<String>) -> Self {
+        Self {
+            method: method.into(),
+            path: path.into(),
+            operation_id: None,
+            summary: None,
+            description: None,
+            tag: None,
+            contract: None,
+            params: Vec::new(),
+            request_body: None,
+            responses: Vec::new(),
+        }
+    }
 }
 
 /// A named database dependency declared by a service without coupling core to
