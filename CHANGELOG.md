@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-26
+
+Engineering quality & release checkpoint. Patch-line candidate on top of published `0.2.2`.
+
+### Added
+
+- OpenAPI route contract metadata on `RouteContract` (`operation_id`, `summary`,
+  `description`, `tag`, `contract`, `params`, `request_body`, `responses`) with
+  `RouteContract::new` and `RouteParamContract` / `RouteBodyContract` /
+  `RouteResponseContract` types. Deserialization remains backward compatible
+  via `#[serde(default)]`.
+
+### Known limitations
+
+- `cargo semver-checks` vs published `0.2.2` flags the added public fields
+  (`constructible_struct_adds_field`): literal construction of `RouteContract`
+  with only `method`/`path` no longer compiles. Ecosystem consumers construct
+  via `RouteContract::new`. Recorded in the Session 7 ledger; crates.io
+  publication requires a maintainer SemVer decision.
+
 ## [0.2.2] - 2026-12-24
 
 Foundation Consolidation & Developer Adoption. Packages remain `axvora-core`.
